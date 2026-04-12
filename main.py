@@ -28,13 +28,20 @@ class AbydosSimulationPlugin(Star):
     """阿拜多斯实时演算插件
 
     调用独立的 DeepSeek API 模拟环境变化，并处理星野的动作序列。
-    - 用户消息前添加环境信息：[ 阿拜多斯教学楼|附近有人（1）：白子|灯光：明亮|空气：清新 ]
+    - 用户消息前添加环境信息：[ 阿拜多斯教学楼|附近有人（0）：无|灯光：明亮|空气：清新 ]
     - 从星野回复中提取【动作】序列，用于下一次环境演算
     - 过滤掉动作部分，仅将对话内容返回给用户
     """
 
-    def __init__(self, context: Context, config: AstrBotConfig):
+    def __init__(self, context: Context, config: AstrBotConfig = None):
         super().__init__(context)
+
+        # 兼容框架未传入 config 的情况
+        if config is None:
+            try:
+                config = context.get_config()
+            except:
+                config = {}
 
         # 从配置文件读取
         self.api_key = config.get("deepseek_api_key", "")
@@ -118,7 +125,7 @@ class AbydosSimulationPlugin(Star):
             "你是一个阿拜多斯高中校园环境模拟器。根据上一条动作序列（如果有），"
             "推理出当前星野所处的环境状态。输出必须严格遵循以下格式，不要添加任何额外文字：\n"
             "[ 具体位置|附近人物描述（含数量）|灯光状态|空气状态 ]\n"
-            "例如：[ 阿拜多斯教学楼|附近有人（1）：白子|灯光：明亮|空气：清新 ]\n"
+            "例如：[ 阿拜多斯教学楼|附近有人（0）：无|灯光：明亮|空气：清新 ]\n"
             "位置可以是：教学楼、操场、便利店、图书馆、校门口、回家路上等。\n"
             "人物是星野可能遇到的同学，如白子、星野、老师等。\n"
             "根据动作序列合理推进时间和地点。"
@@ -135,7 +142,7 @@ class AbydosSimulationPlugin(Star):
         # 简单校验格式，若不正确则用默认值
         if not re.match(r'^\[.*\]$', response):
             logger.warning(f"[阿拜多斯] 环境格式异常，使用默认值。返回内容: {response}")
-            response = "[ 阿拜多斯教学楼|附近有人（1）：白子|灯光：明亮|空气：清新 ]"
+            response = "[ 阿拜多斯教学楼|附近有人（0）：无|灯光：明亮|空气：清新 ]"
 
         # 更新状态缓存（简单存储最新环境字符串）
         self.session_states[session_id] = {

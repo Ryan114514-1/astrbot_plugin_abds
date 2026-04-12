@@ -1,12 +1,7 @@
-name: abds # 插件唯一识别名，以 astrbot_plugin_ 前缀开头
-display_name: 阿拜多斯 # 用于展示的名字，可以是方便人类阅读的名字（需要版本 >= v4.5.0，低版本不会报错，请放心填写）
-desc: AstrBot 插件示例。 # 插件简短描述
-version: v1.1.1 # 插件版本号。格式：v1.1.1 或者 v1.1
-author: 给白子完整的一生团队 # 作者
-repo: https://github.com/Ryan114514-1/astrbot_plugin_abds # 插件的仓库地址
-deepseek_api_key: "sk-bf48ab88cce64abbb3466bcf525e03db"
-deepseek_api_url: "https://api.deepseek.com/v1/chat/completions"
-deepseek_model: "deepseek-chat"
-max_tokens: 200
-temperature: 0.7
-enable_simulation: true
+name: astrbot_plugin_abds
+display_name: 阿拜多斯
+desc: 为星野人格注入阿拜多斯实时演算系统，让星野拥有自己的生活。
+version: 1.0.0
+author: Ryan114514
+repo: https://github.com/Ryan114514-1/astrbot_plugin_abds
+astrbot_version: ">=4.17,<5"

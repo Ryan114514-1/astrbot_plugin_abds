@@ -1,0 +1,33 @@
+{
+  "deepseek_api_key": {
+    "description": "DeepSeek API 密钥",
+    "type": "string",
+    "default": "",
+    "required": true
+  },
+  "deepseek_api_url": {
+    "description": "DeepSeek API 请求地址",
+    "type": "string",
+    "default": "https://api.deepseek.com/v1/chat/completions"
+  },
+  "deepseek_model": {
+    "description": "使用的 DeepSeek 模型",
+    "type": "string",
+    "default": "deepseek-chat"
+  },
+  "max_tokens": {
+    "description": "最大生成 token 数",
+    "type": "int",
+    "default": 200
+  },
+  "temperature": {
+    "description": "生成温度",
+    "type": "float",
+    "default": 0.7
+  },
+  "enable_simulation": {
+    "description": "是否启用模拟",
+    "type": "bool",
+    "default": true
+  }
+}
